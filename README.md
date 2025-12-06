@@ -50,7 +50,7 @@ This approach means you can rapidly prototype and test different hypotheses abou
 
 First, you can install pepflex with the pip package manager : 
 ```
-pip install pepflex
+  pip install pepflex==0.0.4
 ```
 The following example ( **From DOCUMENTATION.md** ) demonstrates how to combine the PeptideGenerator, PeptideMutator, Evaluator, and PoolRoundProcessor to run a multi-round evolutionary simulation. .  
 
