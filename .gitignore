@@ -1,0 +1,30 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Evaluator intermediate dumps (opt-in via save_intermediate=True)
+eval_log_*.csv
+
+# CReM fragment databases (multi-gigabyte, user-supplied)
+*.db
+*.db.gz
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

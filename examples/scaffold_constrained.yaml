@@ -1,0 +1,74 @@
+# PepFlex run: hit optimization at constant scaffold.
+#
+# The declarative form of the scaffold-constrained run of "Example 3" in the
+# README. The starting point is the same hit, and the mutation operator is
+# `decorate_scaffold`, which freezes the Bemis-Murcko core and mutates only
+# the periphery -- so every molecule in the final pool shares the hit's
+# scaffold, and the run explores substitution rather than chemotype.
+#
+# Swap `decorate_scaffold` for `heterocycle_swap` (first degree) or
+# `peptidomimetic_swap` (third degree) and the very same file becomes the
+# scaffold-*hopping* contrast the README draws. That one-key diff is the
+# argument for this layer.
+#
+#   pepflex run examples/scaffold_constrained.yaml -o results/scaffold -v
+
+schema_version: 1
+name: scaffold-constrained-decoration
+seed: 7
+individual: molecule
+
+population:
+  smiles:
+    - "O=C(Nc1ccccc1)c1ccncc1"   # the hit: N-phenyl isonicotinamide
+
+round:
+  steps:
+    - type: mutation
+      name: Decorate the periphery
+      operator: decorate_scaffold
+      probability: 1.0
+      elitist: true
+      # Operator parameters are forwarded verbatim to the operator's __call__.
+      operator_params:
+        n_products: 3
+
+    # No crossover: recombining two molecules would not respect the frozen
+    # core, which is the whole constraint of this run.
+
+    - type: evaluation
+      name: Filter and score
+
+    - type: replenishment
+      name: Replenish from the hit
+      target_size: 10
+
+    - type: truncation
+      name: Keep the best decorations
+      max_size: 10
+      elite_size: 2
+
+evaluation:
+  filters:
+    # The hit has 16 heavy atoms, so the default lower bound of 8 is fine; the
+    # window is narrowed here so decoration cannot drift into a large molecule.
+    min_heavy_atoms: 12
+    max_heavy_atoms: 32
+    max_sa_score: 4.0
+    alert_catalogs:
+      - PAINS
+
+  scoring:
+    - function: qed
+      column: qed
+
+  ranker:
+    kind: top_n
+    column: qed
+    direction: maximize
+    n_to_keep: 10
+
+stopping:
+  max_rounds: 4
+  # Stop early if decoration finds a strongly drug-like molecule.
+  target_score: 0.92

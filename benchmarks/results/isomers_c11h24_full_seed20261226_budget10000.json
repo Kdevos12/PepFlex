@@ -1,0 +1,1047 @@
+{
+  "config": {
+    "oracle": "isomers_c11h24",
+    "budget": 10000,
+    "seed": 20261226,
+    "population_size": 100,
+    "replenish_to": 100,
+    "initial_population_size": 100,
+    "mutation_probability": 0.9,
+    "num_crossovers": 50,
+    "crossover_probability": 0.9,
+    "elite_size": 5,
+    "diversity_quota": 0,
+    "max_rounds": 1000,
+    "max_sa_score": null,
+    "filter_unique": false,
+    "use_cache": true,
+    "starting_set": "nci_5k",
+    "starting_set_path": null,
+    "starting_set_limit": null,
+    "top_k": [
+      1,
+      10,
+      100
+    ],
+    "auc_k": 10,
+    "freq_log": null,
+    "label": "full",
+    "effective_freq_log": 100
+  },
+  "config_rationale": {
+    "elite_size": "Non-zero because _execute_truncation_step falls back to a random cull whenever its score list and population disagree; elite_size is the documented guard against losing the best molecule to that fallback. It is inert when the scores align.",
+    "filter_unique": "False because filters.uniqueness_step keeps its seen-InChIKey set for the life of the step object, so an Evaluator reused across rounds would reject its own survivors. Deduplication that matters for the budget happens in BudgetedOracle.",
+    "use_cache": "A ScoreCache above the budgeted oracle changes wall clock only. Budget accounting happens inside BudgetedOracle, which has its own dedup memory, so the reported consumption is identical with the cache off.",
+    "max_rounds": "A termination guarantee, not a stopping criterion. The budget is expected to stop the run; max_rounds only bounds a run whose operators have stopped producing new structures."
+  },
+  "oracle": {
+    "key": "isomers_c11h24",
+    "kind": "isomer",
+    "source": "guacamol",
+    "description": "Hit the molecular formula C11H24 exactly.",
+    "guacamol_name": "C11H24"
+  },
+  "headline_mean_top_k": 0.9975513674265483,
+  "quality": {
+    "top_1": 1.0,
+    "top_10": 1.0,
+    "top_100": 0.9926541022796448,
+    "mean_top_k": 0.9975513674265483,
+    "n_scored": 10000.0
+  },
+  "auc": 0.9302975021211619,
+  "auc_k": 10,
+  "auc_freq_log": 100,
+  "accounting": {
+    "oracle_name": "isomers_c11h24",
+    "budget": 10000,
+    "calls": 10000,
+    "distinct_molecules": 10000,
+    "remaining": 0,
+    "exhausted": true,
+    "repeat_queries": 0,
+    "refused_queries": 8,
+    "oracle_seconds": 7.3253
+  },
+  "rounds_run": 565,
+  "wall_clock_seconds": 667.525,
+  "oracle_seconds": 7.325,
+  "cache_stats": {
+    "hits": 105809,
+    "misses": 10044,
+    "evictions": 0,
+    "stores": 10008,
+    "invalidations": 0,
+    "size": 10008,
+    "max_size": 100000,
+    "lookups": 115853,
+    "hit_rate": 0.9133039282539079
+  },
+  "stop_reason": "oracle budget exhausted",
+  "best": [
+    {
+      "smiles": "CC(C)(C)CCCC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CC(C)C(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CC(C)CC(C)(C)C(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CC(C)CC(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CC(C)CCC(C)CC(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CC(C)CCCCC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C(C)C)C(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)C(C)(C)C(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)C(C)(CC)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)C(C)CC(C)C",
+      "score": 1.0
+    }
+  ],
+  "final_population": [
+    {
+      "smiles": "CC(C)C(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)(C)CCC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)CC(C)(CC)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCC(C)CC(C)(CC)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)C(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)C(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)C(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)C(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)C(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)C(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(C)CC(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(CC)C(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(CC)CC(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)(CC)CC(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(C)CCC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(CC)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCC(CC)CC(C)(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCC(C)(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCC(CC)CC(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCC(CCC)C(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(C)CC(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)C(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)C(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)C(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)C(C)C",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCC(CC)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)(C)CC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCC(C)CCC",
+      "score": 1.0
+    },
+    {
+      "smiles": "CCCCCCCC(C)CC",
+      "score": 1.0
+    }
+  ],
+  "trajectory": [
+    {
+      "calls": 100,
+      "best": 0.09697196786440508,
+      "top_10": 0.014249640883935308
+    },
+    {
+      "calls": 200,
+      "best": 0.22313016014842985,
+      "top_10": 0.08283742248843924
+    },
+    {
+      "calls": 300,
+      "best": 0.22313016014842985,
+      "top_10": 0.09098911386312415
+    },
+    {
+      "calls": 400,
+      "best": 0.25283959580474646,
+      "top_10": 0.15124459681469893
+    },
+    {
+      "calls": 500,
+      "best": 0.49246428767540973,
+      "top_10": 0.2847418727908776
+    },
+    {
+      "calls": 600,
+      "best": 0.8464817248906141,
+      "top_10": 0.5010931990780653
+    },
+    {
+      "calls": 700,
+      "best": 0.8464817248906141,
+      "top_10": 0.6128575893548798
+    },
+    {
+      "calls": 800,
+      "best": 0.8464817248906141,
+      "top_10": 0.7185856937617184
+    },
+    {
+      "calls": 900,
+      "best": 1.0,
+      "top_10": 0.8220253180421961
+    },
+    {
+      "calls": 1000,
+      "best": 1.0,
+      "top_10": 0.8503721869848171
+    },
+    {
+      "calls": 1100,
+      "best": 1.0,
+      "top_10": 0.8928178506082002
+    },
+    {
+      "calls": 1200,
+      "best": 1.0,
+      "top_10": 0.8997269263561961
+    },
+    {
+      "calls": 1300,
+      "best": 1.0,
+      "top_10": 0.8997269263561961
+    },
+    {
+      "calls": 1400,
+      "best": 1.0,
+      "top_10": 0.922268472799901
+    },
+    {
+      "calls": 1500,
+      "best": 1.0,
+      "top_10": 0.922268472799901
+    },
+    {
+      "calls": 1600,
+      "best": 1.0,
+      "top_10": 0.9335392460217534
+    },
+    {
+      "calls": 1700,
+      "best": 1.0,
+      "top_10": 0.9448100192436056
+    },
+    {
+      "calls": 1800,
+      "best": 1.0,
+      "top_10": 0.9448100192436056
+    },
+    {
+      "calls": 1900,
+      "best": 1.0,
+      "top_10": 0.9560807924654581
+    },
+    {
+      "calls": 2000,
+      "best": 1.0,
+      "top_10": 0.9560807924654581
+    },
+    {
+      "calls": 2100,
+      "best": 1.0,
+      "top_10": 0.9673515656873105
+    },
+    {
+      "calls": 2200,
+      "best": 1.0,
+      "top_10": 0.9714326199763967
+    },
+    {
+      "calls": 2300,
+      "best": 1.0,
+      "top_10": 0.9714326199763967
+    },
+    {
+      "calls": 2400,
+      "best": 1.0,
+      "top_10": 0.9714326199763967
+    },
+    {
+      "calls": 2500,
+      "best": 1.0,
+      "top_10": 0.9714326199763967
+    },
+    {
+      "calls": 2600,
+      "best": 1.0,
+      "top_10": 0.9714326199763967
+    },
+    {
+      "calls": 2700,
+      "best": 1.0,
+      "top_10": 0.9755136742654829
+    },
+    {
+      "calls": 2800,
+      "best": 1.0,
+      "top_10": 0.9755136742654829
+    },
+    {
+      "calls": 2900,
+      "best": 1.0,
+      "top_10": 0.9755136742654829
+    },
+    {
+      "calls": 3000,
+      "best": 1.0,
+      "top_10": 0.9836757828436553
+    },
+    {
+      "calls": 3100,
+      "best": 1.0,
+      "top_10": 0.9836757828436553
+    },
+    {
+      "calls": 3200,
+      "best": 1.0,
+      "top_10": 0.9836757828436553
+    },
+    {
+      "calls": 3300,
+      "best": 1.0,
+      "top_10": 0.9836757828436553
+    },
+    {
+      "calls": 3400,
+      "best": 1.0,
+      "top_10": 0.9836757828436553
+    },
+    {
+      "calls": 3500,
+      "best": 1.0,
+      "top_10": 0.9877568371327415
+    },
+    {
+      "calls": 3600,
+      "best": 1.0,
+      "top_10": 0.9877568371327415
+    },
+    {
+      "calls": 3700,
+      "best": 1.0,
+      "top_10": 0.9877568371327415
+    },
+    {
+      "calls": 3800,
+      "best": 1.0,
+      "top_10": 0.9959189457109139
+    },
+    {
+      "calls": 3900,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4000,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4100,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4200,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4300,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4400,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4500,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4600,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4700,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4800,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 4900,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5000,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5100,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5200,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5300,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5400,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5500,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5600,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5700,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5800,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 5900,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6000,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6100,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6200,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6300,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6400,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6500,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6600,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6700,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6800,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 6900,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7000,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7100,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7200,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7300,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7400,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7500,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7600,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7700,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7800,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 7900,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8000,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8100,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8200,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8300,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8400,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8500,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8600,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8700,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8800,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 8900,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9000,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9100,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9200,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9300,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9400,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9500,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9600,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9700,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9800,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 9900,
+      "best": 1.0,
+      "top_10": 1.0
+    },
+    {
+      "calls": 10000,
+      "best": 1.0,
+      "top_10": 1.0
+    }
+  ],
+  "provenance": {
+    "timestamp_utc": "2026-12-26T17:13:27.212219+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "pepflex_version": "0.1.0",
+    "rdkit_version": "2026.09.3",
+    "numpy_version": "2.5.3",
+    "pandas_version": "3.0.5",
+    "starting_set": "nci_5k",
+    "starting_set_size": 4422,
+    "starting_set_digest": "b92bd894d7a9c46f",
+    "starting_set_caveat": "Not ChEMBL. The published Graph-GA runs are seeded from a ChEMBL sample; see benchmarks.starting_sets for what the substitution costs, which on rediscovery and similarity tasks is a handicap of unknown size in the unfavourable direction.",
+    "guacamol_version": "0.5.5"
+  },
+  "interpretation": {
+    "seeds": 1,
+    "comparable_to_published_table": false,
+    "why_not": "The oracle is GuacaMol's own implementation, unmodified, but this run has a single seed; a starting pool that is not ChEMBL (see benchmarks.starting_sets)."
+  }
+}

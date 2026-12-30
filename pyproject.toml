@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pepflex"
-version = "0.0.1"
+version = "0.1.0"
 authors = [
     { name = "Kyllian De Vos", email = "kdevospro@gmail.com" }
 ]
@@ -31,8 +31,22 @@ classifiers = [
 dependencies = [
     "pandas>=2.2.2",
     "numpy>=2.0.2",
-    "rdkit-pypi>=2025.03.3"
+    "rdkit-pypi>=2025.03.3",
+    # PyYAML is a HARD dependency, not an extra, and deliberately so. The
+    # console script below is installed unconditionally by this file, and
+    # pepflex.config reads YAML; a `pepflex` command that cannot read its own
+    # configuration format is worse than one more dependency. PyYAML is MIT
+    # (compatible), pure Python with an optional C accelerator, ~200 kB, and
+    # already a transitive dependency of most scientific stacks. Contrast this
+    # with selfies, crem and pyarrow, which stay optional because they are
+    # large, need multi-gigabyte data, or are wanted by only some users --
+    # none of which is true here.
+    "PyYAML>=6.0"
 ]
+
+# The declarative-configuration front end: `pepflex run study.yaml`.
+[project.scripts]
+pepflex = "pepflex.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Kdevos12/PepFlex/"
@@ -44,6 +58,32 @@ dev = [
     "twine",
     "build"
 ]
+# selfies and crem are deliberately optional: crem needs a multi-gigabyte SQLite
+# fragment database, and must never be forced on a user who only wants Graph-GA.
+selfies = ["selfies>=2.1.1"]
+crem = ["crem>=0.2.15"]
+# PoolManager.save_pool defaults to parquet, which pandas cannot write without an
+# engine. pyarrow is NOT a hard dependency: csv and json need nothing extra, and
+# save_pool raises an actionable ImportError pointing here when the engine is
+# missing.
+parquet = ["pyarrow>=14.0.0"]
+# Every optional chemistry and I/O extra at once.
+# Plotting is optional: a scientific library should not drag a plotting stack
+# into every install. pepflex.core.provenance imports matplotlib lazily and
+# raises an actionable error naming this extra when it is absent.
+plot = ["matplotlib>=3.5.0"]
+all = [
+    "selfies>=2.1.1",
+    "crem>=0.2.15",
+    "pyarrow>=14.0.0",
+    "matplotlib>=3.5.0"
+]
 
-[tool.setuptools]
-packages = ["pepflex_lib"]
+# find is used rather than an explicit list so that every subpackage ships:
+# pepflex, pepflex.core, pepflex.peptide, pepflex.molecule and the pepflex_lib
+# compatibility shim. namespaces = false is deliberate -- it means a subpackage
+# that loses its __init__.py fails the build instead of silently shipping as an
+# empty namespace package.
+[tool.setuptools.packages.find]
+include = ["pepflex*", "pepflex_lib*"]
+namespaces = false

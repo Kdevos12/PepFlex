@@ -1,0 +1,53 @@
+# PepFlex run scored by a plugin-supplied function.
+#
+# `ring_density` is not a built-in scorer: it comes from examples/custom_scorer.py,
+# which calls pepflex.config.register_scorer(). The module is named on the
+# command line, never here:
+#
+#   pepflex validate examples/plugin_scorer.yaml --plugin examples/custom_scorer.py
+#   pepflex run      examples/plugin_scorer.yaml --plugin examples/custom_scorer.py
+#
+# Without --plugin this file is *rejected*, with a message listing the scorers
+# that are registered -- which is the intended behaviour, not a limitation. A
+# configuration that could name its own import path would mean that reading a
+# shared configuration executed its author's code.
+
+schema_version: 1
+name: plugin-scored-run
+seed: 404
+individual: molecule
+
+population:
+  smiles:
+    - "c1ccc2ccccc2c1"              # naphthalene
+    - "CC(=O)Nc1ccc(O)cc1"          # paracetamol
+    - "c1ccc(-c2ccccc2)cc1"         # biphenyl
+
+round:
+  steps:
+    - type: mutation
+      name: Graph-GA mutation
+      operator: graph_mutate
+      probability: 0.9
+      elitist: true
+    - type: evaluation
+      name: Filter and score
+    - type: truncation
+      name: Keep the densest rings
+      max_size: 8
+      elite_size: 2
+
+evaluation:
+  filters:
+    max_sa_score: 5.0
+  scoring:
+    - function: ring_density
+      column: ring_density
+  ranker:
+    kind: top_n
+    column: ring_density
+    direction: maximize
+    n_to_keep: 8
+
+stopping:
+  max_rounds: 2

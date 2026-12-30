@@ -1,0 +1,1047 @@
+{
+  "config": {
+    "oracle": "celecoxib_rediscovery",
+    "budget": 10000,
+    "seed": 20261226,
+    "population_size": 100,
+    "replenish_to": 100,
+    "initial_population_size": 100,
+    "mutation_probability": 0.9,
+    "num_crossovers": 50,
+    "crossover_probability": 0.9,
+    "elite_size": 5,
+    "diversity_quota": 2,
+    "max_rounds": 1000,
+    "max_sa_score": null,
+    "filter_unique": false,
+    "use_cache": true,
+    "starting_set": "nci_5k",
+    "starting_set_path": null,
+    "starting_set_limit": null,
+    "top_k": [
+      1,
+      10,
+      100
+    ],
+    "auc_k": 10,
+    "freq_log": null,
+    "label": "tuned-divquota2",
+    "effective_freq_log": 100
+  },
+  "config_rationale": {
+    "elite_size": "Non-zero because _execute_truncation_step falls back to a random cull whenever its score list and population disagree; elite_size is the documented guard against losing the best molecule to that fallback. It is inert when the scores align.",
+    "filter_unique": "False because filters.uniqueness_step keeps its seen-InChIKey set for the life of the step object, so an Evaluator reused across rounds would reject its own survivors. Deduplication that matters for the budget happens in BudgetedOracle.",
+    "use_cache": "A ScoreCache above the budgeted oracle changes wall clock only. Budget accounting happens inside BudgetedOracle, which has its own dedup memory, so the reported consumption is identical with the cache off.",
+    "max_rounds": "A termination guarantee, not a stopping criterion. The budget is expected to stop the run; max_rounds only bounds a run whose operators have stopped producing new structures."
+  },
+  "oracle": {
+    "key": "celecoxib_rediscovery",
+    "kind": "rediscovery",
+    "source": "guacamol",
+    "description": "ECFP4 Tanimoto to celecoxib; 1.0 only on celecoxib itself.",
+    "guacamol_name": "Celecoxib rediscovery"
+  },
+  "headline_mean_top_k": 0.6669207459948887,
+  "quality": {
+    "top_1": 0.7108433734939759,
+    "top_10": 0.6613076377693272,
+    "top_100": 0.628611226721363,
+    "mean_top_k": 0.6669207459948887,
+    "n_scored": 10000.0
+  },
+  "auc": 0.5375385465169136,
+  "auc_k": 10,
+  "auc_freq_log": 100,
+  "accounting": {
+    "oracle_name": "celecoxib_rediscovery",
+    "budget": 10000,
+    "calls": 10000,
+    "distinct_molecules": 10000,
+    "remaining": 0,
+    "exhausted": true,
+    "repeat_queries": 0,
+    "refused_queries": 78,
+    "oracle_seconds": 1.975
+  },
+  "rounds_run": 112,
+  "wall_clock_seconds": 173.182,
+  "oracle_seconds": 1.975,
+  "cache_stats": {
+    "hits": 13768,
+    "misses": 10114,
+    "evictions": 0,
+    "stores": 10078,
+    "invalidations": 0,
+    "size": 10078,
+    "max_size": 100000,
+    "lookups": 23882,
+    "hit_rate": 0.5765011305585797
+  },
+  "stop_reason": "oracle budget exhausted",
+  "best": [
+    {
+      "smiles": "Cc1ccc(-c2cn(-c3ccc(S(N)(=O)=O)cc3)nc2C(F)(F)F)cc1",
+      "score": 0.7108433734939759
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N3c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6629213483146067
+    },
+    {
+      "smiles": "C=C1N=C(C(F)(F)F)C(c2ccc(C)cc2)=CN1c1ccc(S(N)(=O)=O)cc1",
+      "score": 0.651685393258427
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)C=C=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)CC=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(-c2c(C(F)(F)F)nn3c2on3-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6444444444444445
+    }
+  ],
+  "final_population": [
+    {
+      "smiles": "Cc1ccc(-c2cn(-c3ccc(S(N)(=O)=O)cc3)nc2C(F)(F)F)cc1",
+      "score": 0.7108433734939759
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6666666666666666
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N3c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6629213483146067
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N3c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6629213483146067
+    },
+    {
+      "smiles": "C=C1N=C(C(F)(F)F)C(c2ccc(C)cc2)=CN1c1ccc(S(N)(=O)=O)cc1",
+      "score": 0.651685393258427
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)C=C=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)C=C=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)CC=C2C(F)(F)F)cc1",
+      "score": 0.6477272727272727
+    },
+    {
+      "smiles": "Cc1ccc(-c2c(C(F)(F)F)nn3c2on3-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(-c2cn(-c3ccc(S(N)(=O)=O)cc3)snc(C(F)(F)F)[nH]2)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)ON=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)SN=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=[SH]=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=CC3C(N=C2C(F)(F)F)N3c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)CN=C(C(F)(F)F)N2)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]CN(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6444444444444445
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)CN3c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)C3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)C3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)O3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)O3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)S3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)S3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)[SH]3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)[SH]3)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(-c2cc3sn(-c4ccc(S(N)(=O)=O)cc4)c3nc2C(F)(F)F)cc1",
+      "score": 0.6413043478260869
+    },
+    {
+      "smiles": "Cc1ccc(S(=O)(=O)C2=C(c3ccc(-n4nc5cc4-5)cc3)C2C(F)(F)F)cc1",
+      "score": 0.6373626373626373
+    },
+    {
+      "smiles": "C=C1N=C(C(F)(F)F)C(c2ccc(C)cc2)=CNN1c1ccc(S(N)(=O)=O)cc1",
+      "score": 0.6304347826086957
+    },
+    {
+      "smiles": "Cc1ccc(C2=c3on(-c4ccc(S(N)(=O)=O)cc4)c3=C2C(F)(F)F)cc1",
+      "score": 0.6292134831460674
+    },
+    {
+      "smiles": "Cc1ccc(-c2c(C(F)(F)F)cn3c2on3-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3CN(c4ccc(S(N)(=O)=O)cc4)C3N=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3ON(c4ccc(S(N)(=O)=O)cc4)C3N=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=CN(c4ccc(S(N)(=O)=O)cc4)C3=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=CN(c4ccc(S(N)(=O)=O)cc4)C3=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=NN(c4ccc(S(N)(=O)=O)cc4)C3=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=NN(c4ccc(S(N)(=O)=O)cc4)C3=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]N(c4ccc(S(N)(=O)=O)cc4)C3N=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]N(c4ccc(S(N)(=O)=O)cc4)C3N=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=C3C(N=C2C(F)(F)F)N3c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C(C(F)(F)F)N2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C(C(F)(F)F)N2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C(C(F)(F)F)S2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)C=C=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CC=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CC=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)OC=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)OC=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)C=C(C(F)(F)F)N2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)C=C(C(F)(F)F)N2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)C=C=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)C=C=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)CC=C2C(F)(F)F)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)C=C=C(C(F)(F)F)N2)cc1",
+      "score": 0.6263736263736264
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(cc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)C3)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=CN(c4ccc(S(N)(=O)=O)cc4)C3N=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=CN(c4ccc(S(N)(=O)=O)cc4)C3N=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=NN(c4ccc(S(N)(=O)=O)cc4)C3C=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C3[SH]=NN(c4ccc(S(N)(=O)=O)cc4)C3C=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CN=C(C(F)(F)F)N2)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CN=C(C(F)(F)F)N2)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CON=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)CON=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)OCN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)OCN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=CN(c3ccc(S(N)(=O)=O)cc3)OON=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=[SH]=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=[SH]=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=[SH]=CN(c3ccc(S(N)(=O)=O)cc3)NN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C=[SH]=CON(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=CC3C(N=C2C(F)(F)F)SN3c2ccc(S(N)(=O)=O)cc2)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)CN=C(C(F)(F)F)N2)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=CCN(c3ccc(S(N)(=O)=O)cc3)CON=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=CN(c3ccc(S(N)(=O)=O)cc3)CCCN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=CN(c3ccc(S(N)(=O)=O)cc3)NN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=CN(c3ccc(S(N)(=O)=O)cc3)SN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=CON(c3ccc(S(N)(=O)=O)cc3)N=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=C[SH]=NN(c3ccc(S(N)(=O)=O)cc3)CC=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(C2=N[SH]=CN(c3ccc(S(N)(=O)=O)cc3)CN=C2C(F)(F)F)cc1",
+      "score": 0.6236559139784946
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)C=[SH]3)cc1",
+      "score": 0.6210526315789474
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)C=[SH]3)cc1",
+      "score": 0.6210526315789474
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)C[SH]3)cc1",
+      "score": 0.6210526315789474
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)N(c2ccc(S(N)(=O)=O)cc2)C[SH]3)cc1",
+      "score": 0.6210526315789474
+    },
+    {
+      "smiles": "Cc1ccc(-c2c3cc(nc2C(F)(F)F)ON(c2ccc(S(N)(=O)=O)cc2)S3)cc1",
+      "score": 0.6210526315789474
+    }
+  ],
+  "trajectory": [
+    {
+      "calls": 100,
+      "best": 0.40476190476190477,
+      "top_10": 0.26784294056529656
+    },
+    {
+      "calls": 200,
+      "best": 0.40476190476190477,
+      "top_10": 0.3157544279480532
+    },
+    {
+      "calls": 300,
+      "best": 0.40476190476190477,
+      "top_10": 0.33555437415604594
+    },
+    {
+      "calls": 400,
+      "best": 0.40476190476190477,
+      "top_10": 0.3387084960198452
+    },
+    {
+      "calls": 500,
+      "best": 0.40476190476190477,
+      "top_10": 0.368457608181809
+    },
+    {
+      "calls": 600,
+      "best": 0.40476190476190477,
+      "top_10": 0.3817804413595258
+    },
+    {
+      "calls": 700,
+      "best": 0.4084507042253521,
+      "top_10": 0.39120160865397324
+    },
+    {
+      "calls": 800,
+      "best": 0.42168674698795183,
+      "top_10": 0.396160981027187
+    },
+    {
+      "calls": 900,
+      "best": 0.42168674698795183,
+      "top_10": 0.40222275297483767
+    },
+    {
+      "calls": 1000,
+      "best": 0.44565217391304346,
+      "top_10": 0.418127513985309
+    },
+    {
+      "calls": 1100,
+      "best": 0.44565217391304346,
+      "top_10": 0.418127513985309
+    },
+    {
+      "calls": 1200,
+      "best": 0.44565217391304346,
+      "top_10": 0.421317554833393
+    },
+    {
+      "calls": 1300,
+      "best": 0.44565217391304346,
+      "top_10": 0.4278474218014828
+    },
+    {
+      "calls": 1400,
+      "best": 0.44565217391304346,
+      "top_10": 0.43337234613327524
+    },
+    {
+      "calls": 1500,
+      "best": 0.5526315789473685,
+      "top_10": 0.4514128207480308
+    },
+    {
+      "calls": 1600,
+      "best": 0.5526315789473685,
+      "top_10": 0.45784018995898884
+    },
+    {
+      "calls": 1700,
+      "best": 0.5526315789473685,
+      "top_10": 0.45784018995898884
+    },
+    {
+      "calls": 1800,
+      "best": 0.5526315789473685,
+      "top_10": 0.45784018995898884
+    },
+    {
+      "calls": 1900,
+      "best": 0.5526315789473685,
+      "top_10": 0.45834640256828474
+    },
+    {
+      "calls": 2000,
+      "best": 0.5526315789473685,
+      "top_10": 0.45867473277466375
+    },
+    {
+      "calls": 2100,
+      "best": 0.5526315789473685,
+      "top_10": 0.4588194805000566
+    },
+    {
+      "calls": 2200,
+      "best": 0.5526315789473685,
+      "top_10": 0.45892713600244894
+    },
+    {
+      "calls": 2300,
+      "best": 0.5526315789473685,
+      "top_10": 0.4666978017628054
+    },
+    {
+      "calls": 2400,
+      "best": 0.5526315789473685,
+      "top_10": 0.4718562315928684
+    },
+    {
+      "calls": 2500,
+      "best": 0.5526315789473685,
+      "top_10": 0.47328918402249853
+    },
+    {
+      "calls": 2600,
+      "best": 0.5526315789473685,
+      "top_10": 0.47639092033992114
+    },
+    {
+      "calls": 2700,
+      "best": 0.5526315789473685,
+      "top_10": 0.47738356739874466
+    },
+    {
+      "calls": 2800,
+      "best": 0.5526315789473685,
+      "top_10": 0.47738356739874466
+    },
+    {
+      "calls": 2900,
+      "best": 0.5526315789473685,
+      "top_10": 0.4823147799921831
+    },
+    {
+      "calls": 3000,
+      "best": 0.5526315789473685,
+      "top_10": 0.4847186757610169
+    },
+    {
+      "calls": 3100,
+      "best": 0.5526315789473685,
+      "top_10": 0.4861015342633663
+    },
+    {
+      "calls": 3200,
+      "best": 0.5875,
+      "top_10": 0.5019496007178941
+    },
+    {
+      "calls": 3300,
+      "best": 0.5875,
+      "top_10": 0.5019496007178941
+    },
+    {
+      "calls": 3400,
+      "best": 0.5875,
+      "top_10": 0.5035617160085633
+    },
+    {
+      "calls": 3500,
+      "best": 0.5875,
+      "top_10": 0.5083686535839183
+    },
+    {
+      "calls": 3600,
+      "best": 0.5875,
+      "top_10": 0.5114109816262463
+    },
+    {
+      "calls": 3700,
+      "best": 0.5875,
+      "top_10": 0.5141349959631639
+    },
+    {
+      "calls": 3800,
+      "best": 0.5875,
+      "top_10": 0.5157139433315849
+    },
+    {
+      "calls": 3900,
+      "best": 0.5875,
+      "top_10": 0.5163426217692522
+    },
+    {
+      "calls": 4000,
+      "best": 0.5875,
+      "top_10": 0.5163549689726106
+    },
+    {
+      "calls": 4100,
+      "best": 0.5875,
+      "top_10": 0.5163549689726106
+    },
+    {
+      "calls": 4200,
+      "best": 0.5875,
+      "top_10": 0.5262162172748701
+    },
+    {
+      "calls": 4300,
+      "best": 0.5875,
+      "top_10": 0.5267538516834722
+    },
+    {
+      "calls": 4400,
+      "best": 0.5875,
+      "top_10": 0.527734243840335
+    },
+    {
+      "calls": 4500,
+      "best": 0.5875,
+      "top_10": 0.5293825954886866
+    },
+    {
+      "calls": 4600,
+      "best": 0.5875,
+      "top_10": 0.5293825954886866
+    },
+    {
+      "calls": 4700,
+      "best": 0.5875,
+      "top_10": 0.5402944517422237
+    },
+    {
+      "calls": 4800,
+      "best": 0.5875,
+      "top_10": 0.5404768502830354
+    },
+    {
+      "calls": 4900,
+      "best": 0.5875,
+      "top_10": 0.541014090820276
+    },
+    {
+      "calls": 5000,
+      "best": 0.5875,
+      "top_10": 0.541014090820276
+    },
+    {
+      "calls": 5100,
+      "best": 0.5875,
+      "top_10": 0.5469481100393664
+    },
+    {
+      "calls": 5200,
+      "best": 0.5875,
+      "top_10": 0.548240934861603
+    },
+    {
+      "calls": 5300,
+      "best": 0.5875,
+      "top_10": 0.5496046314060224
+    },
+    {
+      "calls": 5400,
+      "best": 0.5875,
+      "top_10": 0.5496046314060224
+    },
+    {
+      "calls": 5500,
+      "best": 0.5875,
+      "top_10": 0.5520490758504668
+    },
+    {
+      "calls": 5600,
+      "best": 0.5875,
+      "top_10": 0.5562849429855674
+    },
+    {
+      "calls": 5700,
+      "best": 0.5875,
+      "top_10": 0.5635096035113716
+    },
+    {
+      "calls": 5800,
+      "best": 0.5875,
+      "top_10": 0.5645107036213826
+    },
+    {
+      "calls": 5900,
+      "best": 0.5875,
+      "top_10": 0.5675787134298822
+    },
+    {
+      "calls": 6000,
+      "best": 0.5876288659793815,
+      "top_10": 0.572738644235768
+    },
+    {
+      "calls": 6100,
+      "best": 0.5876288659793815,
+      "top_10": 0.5758589562669711
+    },
+    {
+      "calls": 6200,
+      "best": 0.6210526315789474,
+      "top_10": 0.5822941163320824
+    },
+    {
+      "calls": 6300,
+      "best": 0.6210526315789474,
+      "top_10": 0.5891367880134382
+    },
+    {
+      "calls": 6400,
+      "best": 0.6210526315789474,
+      "top_10": 0.5946763946056763
+    },
+    {
+      "calls": 6500,
+      "best": 0.6210526315789474,
+      "top_10": 0.5946763946056763
+    },
+    {
+      "calls": 6600,
+      "best": 0.6210526315789474,
+      "top_10": 0.5946763946056763
+    },
+    {
+      "calls": 6700,
+      "best": 0.6210526315789474,
+      "top_10": 0.5946763946056763
+    },
+    {
+      "calls": 6800,
+      "best": 0.6210526315789474,
+      "top_10": 0.5956864956157772
+    },
+    {
+      "calls": 6900,
+      "best": 0.6210526315789474,
+      "top_10": 0.5989025422316446
+    },
+    {
+      "calls": 7000,
+      "best": 0.6210526315789474,
+      "top_10": 0.5989025422316446
+    },
+    {
+      "calls": 7100,
+      "best": 0.6210526315789474,
+      "top_10": 0.6027741666389833
+    },
+    {
+      "calls": 7200,
+      "best": 0.6210526315789474,
+      "top_10": 0.6033648259796427
+    },
+    {
+      "calls": 7300,
+      "best": 0.6210526315789474,
+      "top_10": 0.6099266108766679
+    },
+    {
+      "calls": 7400,
+      "best": 0.6210526315789474,
+      "top_10": 0.6099266108766679
+    },
+    {
+      "calls": 7500,
+      "best": 0.6413043478260869,
+      "top_10": 0.6152941590613384
+    },
+    {
+      "calls": 7600,
+      "best": 0.6413043478260869,
+      "top_10": 0.6202965195373014
+    },
+    {
+      "calls": 7700,
+      "best": 0.6413043478260869,
+      "top_10": 0.6215819805302092
+    },
+    {
+      "calls": 7800,
+      "best": 0.6413043478260869,
+      "top_10": 0.6244023564925264
+    },
+    {
+      "calls": 7900,
+      "best": 0.6413043478260869,
+      "top_10": 0.6250658202308015
+    },
+    {
+      "calls": 8000,
+      "best": 0.6629213483146067,
+      "top_10": 0.6298105029818506
+    },
+    {
+      "calls": 8100,
+      "best": 0.6629213483146067,
+      "top_10": 0.6317018318001744
+    },
+    {
+      "calls": 8200,
+      "best": 0.6629213483146067,
+      "top_10": 0.6317018318001744
+    },
+    {
+      "calls": 8300,
+      "best": 0.6629213483146067,
+      "top_10": 0.6337270034248883
+    },
+    {
+      "calls": 8400,
+      "best": 0.6629213483146067,
+      "top_10": 0.6337270034248883
+    },
+    {
+      "calls": 8500,
+      "best": 0.6629213483146067,
+      "top_10": 0.638091356336152
+    },
+    {
+      "calls": 8600,
+      "best": 0.6629213483146067,
+      "top_10": 0.6453802931856181
+    },
+    {
+      "calls": 8700,
+      "best": 0.6629213483146067,
+      "top_10": 0.6453802931856181
+    },
+    {
+      "calls": 8800,
+      "best": 0.6629213483146067,
+      "top_10": 0.6460884738937988
+    },
+    {
+      "calls": 8900,
+      "best": 0.6629213483146067,
+      "top_10": 0.6460884738937988
+    },
+    {
+      "calls": 9000,
+      "best": 0.6629213483146067,
+      "top_10": 0.6460884738937988
+    },
+    {
+      "calls": 9100,
+      "best": 0.6629213483146067,
+      "top_10": 0.6460884738937988
+    },
+    {
+      "calls": 9200,
+      "best": 0.6666666666666666,
+      "top_10": 0.6489387154396924
+    },
+    {
+      "calls": 9300,
+      "best": 0.6666666666666666,
+      "top_10": 0.6495810079298111
+    },
+    {
+      "calls": 9400,
+      "best": 0.6666666666666666,
+      "top_10": 0.652117239813869
+    },
+    {
+      "calls": 9500,
+      "best": 0.6666666666666666,
+      "top_10": 0.652117239813869
+    },
+    {
+      "calls": 9600,
+      "best": 0.6666666666666666,
+      "top_10": 0.6524455226421518
+    },
+    {
+      "calls": 9700,
+      "best": 0.6666666666666666,
+      "top_10": 0.6524455226421518
+    },
+    {
+      "calls": 9800,
+      "best": 0.6666666666666666,
+      "top_10": 0.6524455226421518
+    },
+    {
+      "calls": 9900,
+      "best": 0.6666666666666666,
+      "top_10": 0.6546677448643741
+    },
+    {
+      "calls": 10000,
+      "best": 0.7108433734939759,
+      "top_10": 0.6613076377693272
+    }
+  ],
+  "provenance": {
+    "timestamp_utc": "2026-12-26T17:26:32.909742+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "pepflex_version": "0.1.0",
+    "rdkit_version": "2026.09.3",
+    "numpy_version": "2.5.3",
+    "pandas_version": "3.0.5",
+    "starting_set": "nci_5k",
+    "starting_set_size": 4422,
+    "starting_set_digest": "b92bd894d7a9c46f",
+    "starting_set_caveat": "Not ChEMBL. The published Graph-GA runs are seeded from a ChEMBL sample; see benchmarks.starting_sets for what the substitution costs, which on rediscovery and similarity tasks is a handicap of unknown size in the unfavourable direction.",
+    "guacamol_version": "0.5.5"
+  },
+  "interpretation": {
+    "seeds": 1,
+    "comparable_to_published_table": false,
+    "why_not": "The oracle is GuacaMol's own implementation, unmodified, but this run has a single seed; a starting pool that is not ChEMBL (see benchmarks.starting_sets)."
+  }
+}

@@ -1,0 +1,89 @@
+# PepFlex run: Graph-GA optimization of QED on a small drug-like starting set.
+#
+# This is the declarative form of "Example 2: optimizing small molecules" in
+# the README: the same six starting structures, the same seed, the same
+# Graph-GA mutation and crossover, the same filter chain inside the evaluator
+# and the same five rounds.
+#
+# One deliberate difference from the README's imperative script: where that
+# script hand-writes a `custom` step to append twelve mutant children, this
+# uses the built-in elitist mutation step, which the README itself recommends
+# ("if you only want 'keep the parents too', reach for
+# _execute_elitist_mutation_step and save yourself the function"). It is the
+# same experiment expressed without a bespoke function -- which is the point of
+# this layer, since a reviewer can diff this file against another one.
+#
+#   pepflex validate examples/small_molecule_qed.yaml
+#   pepflex run examples/small_molecule_qed.yaml -o results/qed -v
+
+schema_version: 1
+name: small-molecule-qed
+
+# Every stochastic choice in the run -- which parents are sampled, which
+# reaction SMARTS fires, which product is kept -- derives from this one seed.
+seed: 2026
+
+individual: molecule
+
+population:
+  smiles:
+    - "CC(=O)Nc1ccc(O)cc1"            # paracetamol
+    - "CC(C)Cc1ccc(C(C)C(=O)O)cc1"    # ibuprofen
+    - "O=C(O)c1ccccc1OC(C)=O"         # aspirin
+    - "CN1C=NC2=C1C(=O)N(C)C(=O)N2C"  # caffeine
+    - "c1ccc(-c2ccccc2)cc1"           # biphenyl
+    - "CC(=O)Oc1ccccc1C(=O)OC"
+
+round:
+  steps:
+    # Elitist: the parent stays in the pool next to its child, so the best
+    # molecule found so far cannot be destroyed by being mutated.
+    - type: mutation
+      name: Graph-GA mutation
+      operator: graph_mutate
+      probability: 0.9
+      elitist: true
+
+    - type: crossover
+      name: Graph-GA crossover
+      operator: graph_crossover
+      num_crossovers: 12
+      probability_per_pair: 0.8
+
+    - type: evaluation
+      name: Filter and score
+
+    - type: replenishment
+      name: Replenish
+      target_size: 12
+
+    # Required after any step that grows the pool, and it is what makes the
+    # elitist mutation step a selection rather than an accumulation.
+    - type: truncation
+      name: Keep the best
+      max_size: 12
+      elite_size: 1
+
+evaluation:
+  # Guard rails first, the oracle last: parsing is cheaper than descriptors,
+  # descriptors are cheaper than the SA score, and the PAINS catalog is the
+  # most expensive of all.
+  filters:
+    profile: default
+    max_sa_score: 4.5
+
+  # QED is a cheap, deterministic stand-in for the docking score or trained
+  # model a real campaign would use. A configuration may only name a
+  # *registered* scorer -- see `pepflex list-scorers`.
+  scoring:
+    - function: qed
+      column: qed
+
+  ranker:
+    kind: top_n
+    column: qed
+    direction: maximize
+    n_to_keep: 12
+
+stopping:
+  max_rounds: 5
